@@ -1,0 +1,21 @@
+﻿services:
+  postgres:
+    image: postgres:18
+    container_name: fleetos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fleetos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: fleetos
+    ports:
+      - "5447:5432"
+    volumes:
+      - fleetos_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fleetos -d fleetos"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  fleetos_postgres_data:
